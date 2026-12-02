@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Kino.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+            <Frame 
+                CornerRadius="15"
+                Margin="10"
+                Padding="10">
+                <VerticalStackLayout>
+                    <Entry Placeholder="Podaj imię..." x:Name="imieEntry" />
+                    <Entry Placeholder="Podaj nazwisko..." x:Name="nazwiskoEntry" />
+                    <Picker Title="Tytuły" x:Name="tytulPicker"/>
+                    <Stepper Minimum="1" Maximum="6" Increment="1" x:Name="biletyStepper"/>
+                    <Label Text="{Binding Source={x:Reference biletyStepper}, Path=Value, StringFormat='Ilość biletów: {0:f0}'}"/>
+                    <HorizontalStackLayout>
+                        <Label Text="Zniżka uczniowska (-20%)" />
+                        <Switch IsToggled="false" x:Name="znizkaSwitch" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+            <Frame 
+                CornerRadius="15"
+                Margin="10"
+                Padding="10">
+                <VerticalStackLayout>
+                    <Picker Title="Przekąski" x:Name="przekaskiPicker"  />
+                    <Button Text="Dodaj przekąske" Clicked="DodajPrzekaski"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame 
+                CornerRadius="15"
+                Margin="10"
+                Padding="10">
+                <CollectionView
+                        x:Name="koszyk">
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout 
+                                Span="2" 
+                                Orientation="Vertical" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <HorizontalStackLayout>
+                                <Label Text="" x:Name="przekaskiLabel"/>
+                                <Label Text="{Binding Name, StringFormat='Przekąska {0}'}" />
+                                <Label Text="{Binding Price, StringFormat=' {0:F2} zł'}" />
+                                <Button Text="Usuń" Clicked="Usun"/>
+                            </HorizontalStackLayout>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Frame>
+
+            <Frame 
+                CornerRadius="15"
+                Margin="10"
+                Padding="10">
+                <Button Text="KUP BILET" Clicked="KupBilet"/>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
